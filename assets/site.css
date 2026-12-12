@@ -183,3 +183,10 @@ html,body{overflow-x:clip}
   .phones .phone{width:148px}
   .phones .p2{top:40px}
 }
+
+/* Galeri: kaydırma yok, tüm ekranlar tam görünür (mobilde 2, geniş ekranda 4 sütun) */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px;overflow:visible;scroll-snap-type:none;padding:8px 0 20px;margin:0}
+.gallery figure{min-width:0}
+.gallery .phone{width:100%;max-width:230px;margin-inline:auto}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(4,1fr);gap:36px 24px}}
+@media(max-width:520px){.gallery .phone{width:100%;max-width:200px;padding:6px;border-radius:26px}.gallery .phone img{border-radius:21px}}
