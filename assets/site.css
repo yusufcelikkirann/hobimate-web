@@ -78,11 +78,11 @@ h3{font-size:21px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
 
 /* Nasıl çalışır */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
-.step{background:var(--card);border-radius:var(--radius);padding:28px 26px 0;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.step{background:var(--card);border-radius:var(--radius);padding:28px 26px 30px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
 .step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--primary-dark);font-weight:800;margin-bottom:16px}
 .step p{color:var(--muted);margin:0 0 24px}
-.step .shot{margin-top:auto;margin-inline:auto;width:78%;border-radius:28px 28px 0 0;background:#0B0F14;padding:8px 8px 0}
-.step .shot img{width:100%;height:auto;border-radius:21px 21px 0 0;aspect-ratio:9/12;object-fit:cover;object-position:top}
+.step .shot{margin-top:auto;margin-inline:auto;width:min(230px,70%);aspect-ratio:9/20;border-radius:34px;background:#0B0F14;padding:8px;box-shadow:0 24px 48px rgba(15,23,42,.18)}
+.step .shot img{display:block;width:100%;height:100%;border-radius:27px;object-fit:cover}
 @media(max-width:900px){.steps{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
 
 /* Yan yana anlatım */
@@ -163,3 +163,23 @@ footer.site .bottom{border-top:1px solid #1E293B;margin-top:48px;padding-top:24p
 mark{background:#ffe066;color:#000;padding:0 3px;border-radius:3px}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.faq summary:after{transition:none}}
+
+/* Dar telefon ekranlarında taşmayı önle */
+html,body{overflow-x:clip}
+@media(max-width:520px){
+  .phones{height:400px}
+  .phones .phone{width:176px;padding:7px;border-radius:30px}
+  .phones .phone img{border-radius:24px}
+  .phones .p1{left:50%;transform:translateX(-96%) rotate(-4deg)}
+  .phones .p2{left:50%;top:48px;transform:translateX(-4%) rotate(5deg)}
+  .media{gap:12px}
+  .media .phone{width:min(44vw,190px);padding:7px;border-radius:30px}
+  .media .phone img{border-radius:24px}
+  .media .phone.small{width:min(38vw,162px);margin-top:44px}
+  .gallery .phone{width:200px}
+}
+@media(max-width:360px){
+  .phones{height:340px}
+  .phones .phone{width:148px}
+  .phones .p2{top:40px}
+}
